@@ -3,265 +3,399 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор ИМТ и калорий</title>
+<title>Скит | Закрытое мужское братство</title>
+<meta name="description" content="Скит — закрытое братство мужчин. Вход только через 6-недельный мастермайнд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  /* ===== Тема: все цвета и шрифты здесь ===== */
   :root {
-    --bg: #f5f6f8;
-    --card: #ffffff;
-    --text: #1d2330;
-    --muted: #667085;
-    --border: #d8dce3;
-    --accent: #2f6fed;
-    --accent-text: #ffffff;
-    --under: #3b82f6;
-    --normal: #16a34a;
-    --over: #f59e0b;
-    --obese: #dc2626;
-    --error: #dc2626;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151b;
-      --card: #1b2029;
-      --text: #e7eaf0;
-      --muted: #98a2b3;
-      --border: #313847;
-      --accent: #5b8cff;
-      --accent-text: #0b0e13;
-      --under: #60a5fa;
-      --normal: #4ade80;
-      --over: #fbbf24;
-      --obese: #f87171;
-      --error: #f87171;
-    }
+    --bg: #0b0b0b;
+    --bg-alt: #161616;
+    --card: #121212;
+    --card-border: #2a2a2a;
+    --text: #e8e4dc;
+    --muted: #9a958c;
+    --accent: #b89a5e;
+    --accent-soft: rgba(184, 154, 94, .12);
+    --green: #1c241f;
+    --font: "Raleway", system-ui, sans-serif;
+    --radius: 2px;
+    --maxw: 1080px;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-weight: 300; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  .lead { color: var(--muted); margin: 0 0 24px; }
+  a { color: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+  section { padding: 88px 0; }
+  .alt { background: var(--bg-alt); }
+  .green { background: linear-gradient(180deg, var(--bg-alt), var(--green)); }
+  h1, h2, h3 { font-weight: 300; line-height: 1.25; margin: 0; }
+  h2 { font-size: clamp(26px, 4vw, 40px); text-align: center; }
+  h2::after {
+    content: ""; display: block; width: 44px; height: 2px;
+    background: var(--accent); margin: 20px auto 0;
+  }
+  h3 { font-size: 19px; font-weight: 400; }
+  .lead { text-align: center; color: var(--muted); max-width: 640px; margin: 24px auto 0; }
+  .grid { display: grid; gap: 16px; margin-top: 48px; }
+  @media (min-width: 720px) {
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g5 { grid-template-columns: repeat(5, 1fr); }
+  }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 16px;
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 28px 24px;
   }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
-  .full { grid-column: 1 / -1; }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-  label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; }
-  input, select {
-    width: 100%;
-    font: inherit;
-    color: inherit;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
+  .card p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+  .center { text-align: center; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 11, 11, .9); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-border);
   }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  input[aria-invalid="true"] { border-color: var(--error); }
-  .seg { display: flex; gap: 8px; }
-  .seg label {
-    flex: 1; margin: 0; text-align: center; font-weight: 500;
-    border: 1px solid var(--border); border-radius: 8px; padding: 10px; cursor: pointer;
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { letter-spacing: .3em; font-size: 20px; text-decoration: none; }
+  nav { display: none; gap: 28px; font-size: 14px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--accent); }
+  @media (min-width: 860px) { nav { display: flex; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; padding: 18px 40px; text-decoration: none;
+    text-transform: uppercase; letter-spacing: .3em; font-weight: 500; font-size: 15px;
+    color: #1a1a1a; border: none; cursor: pointer; border-radius: 4px;
+    background: linear-gradient(180deg, #a9a9a4, #77776f);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.6);
+    font-family: inherit;
   }
-  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .seg input:checked + span { color: var(--accent); font-weight: 700; }
-  .seg label:has(input:checked) { border-color: var(--accent); }
-  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); }
-  button {
-    font: inherit; font-weight: 600;
-    background: var(--accent); color: var(--accent-text);
-    border: 0; border-radius: 8px; padding: 12px 20px; cursor: pointer; width: 100%;
+  .btn:hover { filter: brightness(1.1); }
+
+  /* Hero */
+  .hero { min-height: 82vh; display: flex; align-items: center; padding: 64px 0;
+    background: radial-gradient(ellipse at 70% 30%, #1d1d1d, var(--bg) 70%); }
+  .hero h1 { font-size: clamp(36px, 7vw, 72px); max-width: 12ch; }
+  .hero p { color: var(--muted); max-width: 520px; font-size: 18px; margin: 32px 0 48px; }
+
+  /* Audience */
+  .who .card { border-left: 2px solid transparent; }
+  .portrait { margin-top: 24px; border-left: 2px solid var(--accent); background: var(--accent-soft); }
+  .portrait p { color: var(--text); margin: 0; }
+
+  .values .card { text-align: center; }
+  .values .card p { font-size: 13px; }
+
+  /* Program */
+  .intro { max-width: 680px; }
+  .intro p { color: var(--muted); }
+  .part { margin-top: 64px; }
+  .part h3 { font-size: 26px; font-weight: 300; }
+  .part .meta { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .week h4 { margin: 0 0 16px; padding-bottom: 12px; font-weight: 400; font-size: 16px;
+    border-bottom: 1px solid var(--card-border); }
+  .week ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .week li { margin-bottom: 10px; }
+  .price { margin-top: 48px; border-color: var(--accent); }
+  .price .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
+    border-bottom: 1px dashed var(--card-border); }
+  .price .row b { color: var(--accent); font-weight: 500; white-space: nowrap; }
+  .note { color: var(--muted); font-size: 14px; }
+
+  .format { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+  .chip { border: 1px solid #4a4a3a; background: rgba(60,60,40,.25); padding: 12px 20px;
+    font-size: 14px; text-align: center; }
+
+  /* Community */
+  .dash { list-style: none; padding: 0; margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+  .dash li { padding: 6px 0 6px 22px; position: relative; }
+  .dash li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .ranks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .ranks span { border: 1px solid var(--accent); color: var(--accent); padding: 4px 14px; font-size: 13px; }
+
+  /* Concierge */
+  .quotes { display: grid; gap: 12px; margin-top: 32px; }
+  @media (min-width: 720px) { .quotes { grid-template-columns: repeat(2, 1fr); } }
+  .quotes div { padding: 20px; border: 1px solid var(--card-border); color: var(--muted);
+    font-size: 14px; text-align: center; }
+  .big { font-size: 22px; margin-top: 32px; text-align: center; }
+
+  blockquote { margin: 0 auto; max-width: 720px; padding: 40px 32px; border: 1px solid var(--accent);
+    font-size: 20px; position: relative; background: var(--card); }
+  blockquote::before { content: "\201C"; position: absolute; top: -8px; left: 16px;
+    font-size: 72px; color: var(--accent); line-height: 1; }
+  blockquote cite { display: block; margin-top: 24px; font-style: normal; color: var(--muted);
+    font-size: 15px; text-align: center; }
+
+  /* Steps */
+  .num { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 16px;
+    border: 1px solid var(--accent); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; }
+  .warn { margin: 32px auto 0; max-width: 560px; padding: 18px 22px; border: 1px dashed var(--accent); }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--card-border); padding: 20px 0; }
+  summary { cursor: pointer; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+  .faq { max-width: 760px; margin: 48px auto 0; }
+
+  /* Form */
+  form { max-width: 520px; margin: 48px auto 0; display: grid; gap: 14px; }
+  input, select, textarea {
+    width: 100%; padding: 14px 16px; background: var(--card); color: var(--text);
+    border: 1px solid var(--card-border); border-radius: var(--radius); font: inherit;
   }
-  .error { color: var(--error); font-size: .9rem; min-height: 1.4em; margin: 10px 0 0; }
-  .hidden { display: none; }
-  h2 { font-size: 1.1rem; margin: 0 0 12px; }
-  .bmi-value { font-size: 2.6rem; font-weight: 700; line-height: 1; }
-  .bmi-cat { font-weight: 600; margin-left: 8px; }
-  .scale { position: relative; margin: 22px 0 6px; height: 12px; border-radius: 6px; overflow: hidden; display: flex; }
-  .scale span { height: 100%; }
-  .marker-wrap { position: relative; height: 0; }
-  .marker {
-    position: absolute; top: -26px; width: 4px; height: 20px; margin-left: -2px;
-    background: var(--text); border-radius: 2px; transition: left .3s;
-  }
-  .ticks { position: relative; height: 1.3em; color: var(--muted); font-size: .8rem; }
-  .ticks span { position: absolute; transform: translateX(-50%); }
-  .ticks span:first-child { transform: none; }
-  .ticks span:last-child { transform: translateX(-100%); }
-  .muted { color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; }
-  td, th { padding: 10px 4px; border-bottom: 1px solid var(--border); text-align: left; }
-  td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.current td { font-weight: 700; color: var(--accent); }
-  tr:last-child td { border-bottom: 0; }
-  .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-  .macro { border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-  .macro b { display: block; font-size: 1.3rem; }
-  .note { font-size: .85rem; color: var(--muted); margin-top: 16px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  form .btn { justify-self: center; margin-top: 8px; }
+  .ok { text-align: center; color: var(--accent); display: none; }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--card-border); color: var(--muted);
+    font-size: 13px; text-align: center; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Калькулятор ИМТ и калорий</h1>
-  <p class="lead">Индекс массы тела и дневная норма калорий по формуле Миффлина — Сан Жеора.</p>
 
-  <form id="form" class="card" novalidate>
-    <div class="grid">
-      <div class="full">
-        <label>Пол</label>
-        <div class="seg" role="radiogroup">
-          <label><input type="radio" name="sex" value="male" checked><span>Мужской</span></label>
-          <label><input type="radio" name="sex" value="female"><span>Женский</span></label>
-        </div>
-      </div>
-      <div>
-        <label for="age">Возраст, лет</label>
-        <input id="age" type="number" inputmode="numeric" min="14" max="100" placeholder="30">
-      </div>
-      <div>
-        <label for="height">Рост, см</label>
-        <input id="height" type="number" inputmode="decimal" min="100" max="250" step="0.1" placeholder="175">
-      </div>
-      <div>
-        <label for="weight">Вес, кг</label>
-        <input id="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="70">
-      </div>
-      <div>
-        <label for="activity">Активность</label>
-        <select id="activity">
-          <option value="1.2">Минимальная (сидячая работа)</option>
-          <option value="1.375">Низкая (1–3 тренировки в неделю)</option>
-          <option value="1.55" selected>Средняя (3–5 тренировок)</option>
-          <option value="1.725">Высокая (6–7 тренировок)</option>
-          <option value="1.9">Очень высокая (физический труд, 2 тренировки в день)</option>
-        </select>
-      </div>
-      <div class="full">
-        <label for="goal">Цель</label>
-        <select id="goal">
-          <option value="-0.2">Похудение (−20%)</option>
-          <option value="-0.1">Мягкое похудение (−10%)</option>
-          <option value="0" selected>Поддержание веса</option>
-          <option value="0.1">Набор массы (+10%)</option>
-        </select>
-      </div>
-      <div class="full"><button type="submit">Рассчитать</button></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">СКИТ</a>
+    <nav>
+      <a href="#why">Почему Скит</a>
+      <a href="#program">Мастермайнд</a>
+      <a href="#brotherhood">Братство</a>
+      <a href="#concierge">Консьерж</a>
+      <a href="#join">Вступление</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Закрытое братство мужчин</h1>
+    <p>Никаких «клубов миллионеров» и светской болтовни. Только тишина, опора и те, на кого можно опереться.</p>
+    <a class="btn" href="#apply">Стать своим</a>
+  </div>
+</section>
+
+<section class="alt who">
+  <div class="wrap">
+    <h2>Скит — для тех, кто…</h2>
+    <div class="grid g3">
+      <div class="card">Управляет бизнесом или командой и чувствует, что опереться не на кого</div>
+      <div class="card">Прошёл огонь, воду и медные трубы, но не нашёл братства</div>
+      <div class="card">Готов передавать опыт, но не видит достойных «младших»</div>
+      <div class="card">Ценит приватность выше публичности</div>
+      <div class="card">Устал от роли «сильного» и хочет быть собой</div>
+      <div class="card portrait"><p>Мужчина 27–45 лет. Предприниматель, топ-менеджер, владелец бизнеса, фрилансер. Прошёл внутреннюю перезагрузку или готов к ней. Ищет новые возможности и новые горизонты.</p></div>
     </div>
-    <p class="error" id="error" role="alert"></p>
-  </form>
+  </div>
+</section>
 
-  <section id="results" class="hidden" aria-live="polite">
-    <div class="card">
-      <h2>Индекс массы тела</h2>
-      <div><span class="bmi-value" id="bmi">—</span><span class="bmi-cat" id="bmiCat"></span></div>
-      <div class="scale" aria-hidden="true">
-        <span style="flex: 3.5; background: var(--under)"></span>
-        <span style="flex: 6.5; background: var(--normal)"></span>
-        <span style="flex: 5; background: var(--over)"></span>
-        <span style="flex: 10; background: var(--obese)"></span>
-      </div>
-      <div class="marker-wrap"><div class="marker" id="marker"></div></div>
-      <div class="ticks"><span style="left:0">15</span><span style="left:14%">18,5</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:100%">40</span></div>
-      <p class="muted" id="healthy"></p>
+<section id="why" class="values">
+  <div class="wrap">
+    <h2>Почему Скит?</h2>
+    <p class="lead">В древности скитами называли уединённые жилища отшельников. Место, куда уходили, чтобы обрести себя. Там не было суеты. Только тишина, братство и внутренняя работа.<br><br>Мы просто вернули это слово мужчинам.</p>
+    <div class="grid g5">
+      <div class="card"><h3>Тишина</h3><p>способ слышать себя</p></div>
+      <div class="card"><h3>Братство</h3><p>опора, а не конкуренция</p></div>
+      <div class="card"><h3>Подлинность</h3><p>никаких ролей, только суть</p></div>
+      <div class="card"><h3>Преемственность</h3><p>связь с предками и передача опыта</p></div>
+      <div class="card"><h3>Воля</h3><p>внутренний стержень, который не зависит от обстоятельств</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="program" class="alt">
+  <div class="wrap">
+    <h2>Вход только через огонь</h2>
+    <p class="lead">6 недель, после которых ты перестанешь искать опору вовне.</p>
+    <div class="intro" style="margin: 40px auto 0;">
+      <p>Скит открыт не для всех. Чтобы попасть в братство, нужно доказать себе, что ты готов. Входной билет — прохождение закрытого 6-недельного мастермайнда. Это онлайн-спринт, где мы снимаем шелуху и возвращаем мужчине стержень.</p>
+      <p>Никакой воды. Только практика.</p>
     </div>
 
-    <div class="card">
-      <h2>Дневная норма калорий</h2>
-      <table>
-        <tbody>
-          <tr><td>Базовый обмен (в покое)</td><td id="bmr"></td></tr>
-          <tr><td>С учётом активности</td><td id="tdee"></td></tr>
-          <tr class="current"><td>Ваша цель</td><td id="target"></td></tr>
-        </tbody>
-      </table>
-      <h2 style="margin-top:20px">Примерное распределение БЖУ</h2>
-      <div class="macros">
-        <div class="macro"><b id="protein"></b>белки, г</div>
-        <div class="macro"><b id="fat"></b>жиры, г</div>
-        <div class="macro"><b id="carbs"></b>углеводы, г</div>
+    <div class="part">
+      <h3>Часть 1. Очищение</h3>
+      <p class="meta">Недели 1–3 · Убрать лишнее, чтобы услышать себя.</p>
+      <div class="grid g3">
+        <div class="card week"><h4>Неделя 1. Осознание</h4><ul>
+          <li>Уберёшь информационный шум, дофаминовую иглу, алкоголь и пустые траты времени</li>
+          <li>Внедришь ледяной душ — войдёшь в состояние «здесь и сейчас» за 2 минуты</li>
+          <li>Начнёшь дневник благодарности — сместишь фокус с проблем на ресурсы</li>
+          <li>Зафиксируешь точку А: честный разговор с собой на видео</li></ul></div>
+        <div class="card week"><h4>Неделя 2. Тело и дух</h4><ul>
+          <li>Выстроишь утреннюю рутину, которая задаёт тон всему дню</li>
+          <li>Вернёшь физическую активность в жизнь без срывов</li>
+          <li>Почувствуешь прирост воли через регулярные нагрузки</li>
+          <li>Узнаешь, почему спорт — это не про бицепс, а про стержень</li></ul></div>
+        <div class="card week"><h4>Неделя 3. Энергия</h4><ul>
+          <li>Разберёшься, куда утекает сексуальная энергия и как её направлять</li>
+          <li>Освоишь дыхательные практики для управления стрессом</li>
+          <li>Впервые попробуешь медитацию как инструмент ментального контроля</li>
+          <li>Закрепишь первые победы в группе с куратором</li></ul></div>
       </div>
-      <p class="note">Белки 30%, жиры 30%, углеводы 40% от калорийности цели. Результаты ориентировочные и не заменяют консультацию врача.</p>
     </div>
-  </section>
+
+    <div class="part">
+      <h3>Часть 2. Наполнение</h3>
+      <p class="meta">Недели 4–6 · Направить силу в русло.</p>
+      <div class="grid g3">
+        <div class="card week"><h4>Неделя 4. Восстановление</h4><ul>
+          <li>Поймёшь физиологию сна: как спать меньше, но высыпаться лучше</li>
+          <li>Пройдёшь 36-часовое голодание под руководством наставников</li>
+          <li>Очистишь тело и мысли, запустишь аутофагию</li>
+          <li>Увидишь, как ресурс возвращается, когда убираешь лишнее</li></ul></div>
+        <div class="card week"><h4>Неделя 5. Фокус</h4><ul>
+          <li>Освоишь состояние гиперфокуса и потока</li>
+          <li>Определишь главные направления для приложения энергии: бизнес, семья, творчество</li>
+          <li>Начнёшь внедрять благодарность и «кармический менеджмент» в жизнь</li>
+          <li>Подготовишься к финальному испытанию</li></ul></div>
+        <div class="card week"><h4>Неделя 6. Тишина</h4><ul>
+          <li>Финальное испытание: 2 дня полной тишины без гаджетов и людей</li>
+          <li>После него ты либо станешь своим, либо уйдёшь</li>
+          <li>Интеграция опыта, просмотр видео «точка А — точка Б»</li>
+          <li>Посвящение в братство (для прошедших)</li></ul></div>
+      </div>
+    </div>
+
+    <div class="card price">
+      <p style="color:var(--text);margin:0 0 16px">Инициация — это путь. Не быстрый курс, не поток мотивации. Два модуля, каждый по 3 недели.</p>
+      <div class="row"><span>1-й модуль</span><b>33 000 ₽</b></div>
+      <div class="row"><span>2-й модуль (если без перерыва)</span><b>19 900 ₽</b></div>
+      <div class="row"><span>При перерыве</span><b>33 000 ₽ + 33 000 ₽</b></div>
+      <p class="note"><b style="color:var(--accent);font-weight:500">Важно:</b> доступ в сообщество только после прохождения двух модулей. Один модуль не даёт права на вступление в клуб.</p>
+    </div>
+  </div>
+</section>
+
+<section class="green">
+  <div class="wrap center">
+    <h2>Формат мастермайнда</h2>
+    <div class="format">
+      <div class="chip">Два живых вебинара в неделю (Вт/Сб, 19:00 мск)</div>
+      <div class="chip">Закрытый чат с кураторами</div>
+      <div class="chip">Распределение по малым группам (5–8 человек)</div>
+      <div class="chip">Личный куратор — выпускник прошлых потоков</div>
+      <div class="chip">Ежедневные отчёты в Telegram-боте</div>
+    </div>
+    <p style="margin-top:48px"><a class="btn" href="#apply">Хочу испытание</a></p>
+  </div>
+</section>
+
+<section id="brotherhood">
+  <div class="wrap">
+    <h2>Братство не заканчивается после тренинга</h2>
+    <p class="lead">Мастермайнд — это только экзамен. Дальше начинается настоящая жизнь. Скит — это не чат в Telegram, где все молчат. Это работающая система.</p>
+    <div class="grid g2">
+      <div class="card"><h3>1. Сообщество равных</h3>
+        <p>Здесь нет «гуру» и «звёзд». Есть братья. Каждый прошёл тот же путь. Каждый готов быть опорой и принять опору. Никакой конкуренции — только усиление.</p></div>
+      <div class="card"><h3>2. Поле возможностей</h3>
+        <p>Предприниматели, топ-менеджеры, владельцы бизнеса. В Скит рождаются партнёрства, которых нет на рынке.</p>
+        <ul class="dash">
+          <li>Закрытый маркетплейс проектов (инвестиции, партнёрства)</li>
+          <li>Бизнес-совет (разбор кейсов сильнейшими)</li>
+          <li>Клубы по интересам (спорт, охота, яхтинг, покер)</li></ul></div>
+      <div class="card"><h3>3. Сила наставничества</h3>
+        <p>Возможность перенимать опыт у тех, кто уже построил то, к чему ты идёшь. В Скит есть иерархия — не для понтов, а для передачи знаний.</p>
+        <div class="ranks"><span>Послушник</span><span>Инок</span><span>Монах</span><span>Старец</span></div></div>
+      <div class="card"><h3>4. Ритуалы и мероприятия</h3>
+        <ul class="dash">
+          <li>Постриг — церемония вступления</li>
+          <li>Братские трапезы — еженедельные ужины</li>
+          <li>Испытание тишиной — добровольный ретрит</li>
+          <li>Выезды в скит — 2–3 раза в год</li>
+          <li>Ночь в скит — ежегодное закрытое событие</li>
+          <li>Встречи с лидерами рынка</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="concierge" class="alt">
+  <div class="wrap">
+    <h2>Твои проблемы — наши проблемы</h2>
+    <p class="lead"><b style="color:var(--text);font-weight:400">Что такое консьерж-сервис «Скит».</b> Это команда, которая решает твои вопросы. Практически любые. В любое время. Просто пишешь в канал #консьерж. Мы решаем.</p>
+    <div class="quotes">
+      <div>«Найти кардиохирурга для операции через 2 дня»</div>
+      <div>«Организовать закрытый ужин на 10 человек в Париже»</div>
+      <div>«Выкупить последний билет на рейс Москва — Владивосток»</div>
+      <div>«Нужен адвокат в Краснодаре срочно»</div>
+    </div>
+    <p class="big">Безлимит. Круглосуточно. Без вопросов.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <blockquote>Мы создали Скит, потому что нам самим не хватало такого места, где можно быть собой, не играя роль «успешного». Где старший скажет правду, а младший услышит. Если ты чувствуешь то же — мы ждём.
+      <cite>Основатели</cite></blockquote>
+  </div>
+</section>
+
+<section id="join" class="alt">
+  <div class="wrap center">
+    <h2>Вход только по приглашению</h2>
+    <p class="lead">Скит — закрытое сообщество. Попасть с улицы нельзя. Можно только пройти путь.</p>
+    <div class="grid g3">
+      <div class="card"><div class="num">1</div><h3>Оставить заявку</h3><p>Заполни форму внизу. Никаких длинных анкет, только факты.</p></div>
+      <div class="card"><div class="num">2</div><h3>Пройти интервью</h3><p>30–40 минут онлайн или лично. Мы смотрим, созвучны ли наши ценности.</p></div>
+      <div class="card"><div class="num">3</div><h3>Пройти мастермайнд</h3><p>Оплатить и пройти 6-недельный спринт. Дойти до конца. Сдать экзамен тишиной.</p></div>
+    </div>
+    <p class="warn">Важно: Мастермайнд стартует несколько раз в год. Набор ограничен — не более 33 человек.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Ответы на вопросы</h2>
+    <div class="faq">
+      <details open><summary>В чём подвох?</summary>
+        <p>Никакого подвоха. Мы не учим зарабатывать. Мы учим быть мужчиной. Деньги и статус — это следствие.</p></details>
+      <!-- TODO: текст ответа обрезан в исходном PDF -->
+      <details><summary>Я не спортсмен. Смогу ли я пройти?</summary>
+        <p>Ответ будет добавлен.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="alt">
+  <div class="wrap">
+    <h2>Оставить заявку</h2>
+    <p class="lead">Никаких длинных анкет, только факты.</p>
+    <!-- TODO: подключить обработчик формы (Telegram-бот / Formspree / Google Forms) -->
+    <form id="form">
+      <input name="name" placeholder="Имя" required>
+      <input name="age" type="number" min="18" max="99" placeholder="Возраст" required>
+      <input name="occupation" placeholder="Чем занимаешься" required>
+      <input name="contact" placeholder="Telegram или телефон" required>
+      <textarea name="why" rows="3" placeholder="Почему тебе нужен Скит?"></textarea>
+      <button class="btn" type="submit">Отправить</button>
+      <p class="ok" id="ok">Заявка принята. Мы свяжемся с тобой.</p>
+    </form>
+  </div>
+</section>
+
 </main>
 
+<footer>© Скит. Закрытое мужское братство.</footer>
+
 <script>
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => Math.round(n).toLocaleString('ru-RU');
-
-  const fields = {
-    age: { min: 14, max: 100, name: 'Возраст' },
-    height: { min: 100, max: 250, name: 'Рост' },
-    weight: { min: 30, max: 300, name: 'Вес' },
-  };
-
-  function categoryOf(bmi) {
-    if (bmi < 18.5) return ['Недостаточный вес', 'var(--under)'];
-    if (bmi < 25) return ['Норма', 'var(--normal)'];
-    if (bmi < 30) return ['Избыточный вес', 'var(--over)'];
-    if (bmi < 35) return ['Ожирение I степени', 'var(--obese)'];
-    if (bmi < 40) return ['Ожирение II степени', 'var(--obese)'];
-    return ['Ожирение III степени', 'var(--obese)'];
-  }
-
-  $('form').addEventListener('submit', (e) => {
+  document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    const values = {};
-    const errors = [];
-    for (const [id, rule] of Object.entries(fields)) {
-      const input = $(id);
-      const v = parseFloat(input.value.replace(',', '.'));
-      const bad = !Number.isFinite(v) || v < rule.min || v > rule.max;
-      input.setAttribute('aria-invalid', bad);
-      if (bad) errors.push(`${rule.name}: от ${rule.min} до ${rule.max}`);
-      values[id] = v;
-    }
-    if (errors.length) {
-      $('error').textContent = 'Проверьте поля — ' + errors.join('; ');
-      $('results').classList.add('hidden');
-      return;
-    }
-    $('error').textContent = '';
-
-    const { age, height, weight } = values;
-    const sex = document.querySelector('input[name="sex"]:checked').value;
-    const activity = parseFloat($('activity').value);
-    const goal = parseFloat($('goal').value);
-
-    // ИМТ
-    const m = height / 100;
-    const bmi = weight / (m * m);
-    const [cat, color] = categoryOf(bmi);
-    $('bmi').textContent = bmi.toFixed(1).replace('.', ',');
-    $('bmiCat').textContent = cat;
-    $('bmiCat').style.color = color;
-    const pos = Math.min(Math.max((bmi - 15) / (40 - 15), 0), 1) * 100;
-    $('marker').style.left = pos + '%';
-    const lo = 18.5 * m * m, hi = 24.9 * m * m;
-    $('healthy').textContent = `Нормальный вес для роста ${height} см: ${lo.toFixed(1).replace('.', ',')}–${hi.toFixed(1).replace('.', ',')} кг.`;
-
-    // Калории (Миффлин — Сан Жеор)
-    const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'male' ? 5 : -161);
-    const tdee = bmr * activity;
-    const target = tdee * (1 + goal);
-    $('bmr').textContent = fmt(bmr) + ' ккал';
-    $('tdee').textContent = fmt(tdee) + ' ккал';
-    $('target').textContent = fmt(target) + ' ккал';
-
-    $('protein').textContent = fmt(target * 0.3 / 4);
-    $('fat').textContent = fmt(target * 0.3 / 9);
-    $('carbs').textContent = fmt(target * 0.4 / 4);
-
-    $('results').classList.remove('hidden');
+    this.querySelectorAll('input,textarea,button').forEach(function (el) { el.disabled = true; });
+    document.getElementById('ok').style.display = 'block';
   });
 </script>
 </body>
