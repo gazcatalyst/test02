@@ -7,168 +7,196 @@
 <meta name="description" content="Скит — закрытое братство мужчин. Вход только через 6-недельный мастермайнд.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  /* ===== Тема: все цвета и шрифты здесь ===== */
+  /* ===== Тема (по макету PDF) ===== */
   :root {
-    --bg: #0b0b0b;
-    --bg-alt: #161616;
-    --card: #121212;
-    --card-border: #2a2a2a;
-    --text: #e8e4dc;
-    --muted: #9a958c;
-    --accent: #b89a5e;
-    --accent-soft: rgba(184, 154, 94, .12);
-    --green: #1c241f;
-    --font: "Raleway", system-ui, sans-serif;
-    --radius: 2px;
-    --maxw: 1080px;
+    --black: #000;
+    --bg-0: #0a0a0a;
+    --bg-1: #121212;
+    --bg-2: #1a1a1a;
+    --green: #1b2420;
+    --card: #181614;
+    --card-dark: #0b0b0b;
+    --line: #2e2b26;
+    --text: #f2f0ec;
+    --muted: #a8a49c;
+    --gold: #c4a470;
+    --gold-dim: #8c7450;
+    --head: "Raleway", sans-serif;
+    --body: "Montserrat", sans-serif;
+    --maxw: 1100px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--font); font-weight: 300; line-height: 1.6;
+    margin: 0; background: var(--bg-0); color: var(--text);
+    font-family: var(--body); font-weight: 300; line-height: 1.65; letter-spacing: .02em;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
-  section { padding: 88px 0; }
-  .alt { background: var(--bg-alt); }
-  .green { background: linear-gradient(180deg, var(--bg-alt), var(--green)); }
-  h1, h2, h3 { font-weight: 300; line-height: 1.25; margin: 0; }
-  h2 { font-size: clamp(26px, 4vw, 40px); text-align: center; }
-  h2::after {
-    content: ""; display: block; width: 44px; height: 2px;
-    background: var(--accent); margin: 20px auto 0;
-  }
-  h3 { font-size: 19px; font-weight: 400; }
-  .lead { text-align: center; color: var(--muted); max-width: 640px; margin: 24px auto 0; }
-  .grid { display: grid; gap: 16px; margin-top: 48px; }
-  @media (min-width: 720px) {
+  section { padding: 90px 0; }
+  h1, h2, h3, h4, .logo-text { font-family: var(--head); font-weight: 400; line-height: 1.3; margin: 0; }
+  h2 { font-size: clamp(26px, 4.4vw, 40px); text-align: center; }
+  h2::after { content: ""; display: block; width: 56px; height: 2px; background: var(--gold); margin: 22px auto 0; }
+  h2.left { text-align: left; } h2.left::after { margin-left: 0; }
+  h3 { font-size: 22px; }
+  .lead { color: var(--muted); max-width: 680px; margin: 28px auto 0; font-size: 17px; text-align: center; }
+  .lead.left { text-align: left; margin-left: 0; }
+  .grid { display: grid; gap: 22px; margin-top: 48px; }
+  @media (min-width: 760px) {
     .g2 { grid-template-columns: repeat(2, 1fr); }
     .g3 { grid-template-columns: repeat(3, 1fr); }
-    .g5 { grid-template-columns: repeat(5, 1fr); }
   }
-  .card {
-    background: var(--card); border: 1px solid var(--card-border);
-    border-radius: var(--radius); padding: 28px 24px;
-  }
-  .card p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+  .card { background: var(--bg-1); border: 1px solid var(--line); padding: 34px 26px; }
+  .card p { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
   .center { text-align: center; }
 
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 11, 11, .9); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--card-border);
+  /* Фон с квадратами */
+  .squares {
+    background-color: var(--bg-2);
+    background-image:
+      linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+    background-size: 76px 76px;
   }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { letter-spacing: .3em; font-size: 20px; text-decoration: none; }
-  nav { display: none; gap: 28px; font-size: 14px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--accent); }
-  @media (min-width: 860px) { nav { display: flex; } }
 
-  /* Buttons */
-  .btn {
-    display: inline-block; padding: 18px 40px; text-decoration: none;
-    text-transform: uppercase; letter-spacing: .3em; font-weight: 500; font-size: 15px;
-    color: #1a1a1a; border: none; cursor: pointer; border-radius: 4px;
-    background: linear-gradient(180deg, #a9a9a4, #77776f);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.6);
-    font-family: inherit;
+  /* Шапка */
+  header { position: sticky; top: 0; z-index: 20; background: #090909; border-bottom: 1px solid #2a2a2a; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; position: relative; }
+  .logo img { display: block; height: 48px; width: auto; }
+  .logo-text { position: absolute; left: 50%; transform: translateX(-50%); font-size: 26px; letter-spacing: .08em; text-decoration: none; }
+  .burger { background: none; border: 0; padding: 8px; cursor: pointer; }
+  .burger span { display: block; width: 26px; height: 2px; background: var(--text); margin: 6px 0; }
+  nav { display: none; position: absolute; top: 64px; right: 0; left: 0; background: #090909;
+    border-bottom: 1px solid #2a2a2a; flex-direction: column; padding: 8px 16px 16px; }
+  nav.open { display: flex; }
+  nav a { padding: 10px 0; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--gold); }
+  @media (min-width: 1000px) {
+    .burger { display: none; }
+    .logo-text { position: static; transform: none; margin-left: 16px; margin-right: auto; }
+    nav { display: flex; position: static; flex-direction: row; gap: 26px; padding: 0; border: 0; background: none; }
   }
-  .btn:hover { filter: brightness(1.1); }
+
+  /* Кнопки-таблички */
+  .plate { display: block; width: 100%; max-width: 420px; aspect-ratio: 717 / 198;
+    background-position: center; background-size: 100% 100%; background-repeat: no-repeat; font-size: 0; color: transparent;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); transition: transform .15s, filter .15s; }
+  .plate:hover { transform: translateY(-2px); filter: drop-shadow(0 12px 18px rgba(0,0,0,.7)) brightness(1.08); }
+  .plate.p-join { background-image: url(assets/btn-join.webp); }
+  .plate.p-trial { background-image: url(assets/btn-trial.webp); aspect-ratio: 923 / 239; margin: 0 auto; }
 
   /* Hero */
-  .hero { min-height: 82vh; display: flex; align-items: center; padding: 64px 0;
-    background: radial-gradient(ellipse at 70% 30%, #1d1d1d, var(--bg) 70%); }
-  .hero h1 { font-size: clamp(36px, 7vw, 72px); max-width: 12ch; }
-  .hero p { color: var(--muted); max-width: 520px; font-size: 18px; margin: 32px 0 48px; }
+  .hero { background: var(--black); padding: 110px 0; }
+  .hero h1 { font-size: clamp(32px, 6vw, 60px); font-weight: 300; padding: 28px 24px;
+    border-top: 1px solid #141414; border-bottom: 1px solid #141414; max-width: 640px; }
+  .hero p { color: var(--muted); font-size: clamp(18px, 2.4vw, 22px); max-width: 600px; margin: 64px 0 72px; }
 
-  /* Audience */
-  .who .card { border-left: 2px solid transparent; }
-  .portrait { margin-top: 24px; border-left: 2px solid var(--accent); background: var(--accent-soft); }
-  .portrait p { color: var(--text); margin: 0; }
+  /* Для кого */
+  .who { background: linear-gradient(180deg, var(--bg-0), var(--bg-2)); }
+  .who .card { background: #181614; font-size: 17px; }
+  .portrait { background: #2a2620 !important; border: 0 !important; border-left: 4px solid var(--gold-dim) !important; }
 
-  .values .card { text-align: center; }
-  .values .card p { font-size: 13px; }
+  /* Почему */
+  .values .card { text-align: center; background: rgba(26,26,26,.6); border-color: transparent; }
+  .values .card h3 { font-size: 24px; }
+  .values .grid { gap: 8px; }
+  @media (min-width: 760px) { .values .grid { grid-template-columns: repeat(5, 1fr); } }
+  .why-text { max-width: 720px; margin: 40px auto 0; font-size: 18px; color: var(--muted); }
+  .why-text strong { display: block; margin-top: 28px; font-family: var(--head); font-weight: 400; font-size: 24px; color: var(--text); }
 
-  /* Program */
-  .intro { max-width: 680px; }
-  .intro p { color: var(--muted); }
-  .part { margin-top: 64px; }
-  .part h3 { font-size: 26px; font-weight: 300; }
-  .part .meta { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
-  .week h4 { margin: 0 0 16px; padding-bottom: 12px; font-weight: 400; font-size: 16px;
-    border-bottom: 1px solid var(--card-border); }
-  .week ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-  .week li { margin-bottom: 10px; }
-  .price { margin-top: 48px; border-color: var(--accent); }
-  .price .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
-    border-bottom: 1px dashed var(--card-border); }
-  .price .row b { color: var(--accent); font-weight: 500; white-space: nowrap; }
-  .note { color: var(--muted); font-size: 14px; }
+  /* Программа: тёмный → зелёный */
+  .program { background: linear-gradient(180deg, var(--bg-0) 0%, var(--green) 100%); padding-bottom: 0; }
+  .program .intro { max-width: 720px; }
+  .program .intro .lead { font-size: 19px; }
+  .program .intro p { color: var(--text); }
+  .part { margin-top: 80px; }
+  .part h3 { font-size: clamp(30px, 4.6vw, 42px); font-weight: 300; }
+  .part .meta { color: var(--muted); margin: 18px 0 0; font-size: 17px; }
+  .week { background: rgba(8,8,8,.85); border-color: #22221f; }
+  .week h4 { font-size: 20px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #3a3a36; }
+  .week ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .week li { margin-bottom: 14px; padding-left: 8px; }
+  .week li::marker { content: "•"; font-size: 12px; }
+  .price { margin-top: 64px; max-width: 720px; font-size: 17px; }
+  .price p { margin: 0 0 6px; }
+  .price .imp { margin-top: 24px; }
 
-  .format { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
-  .chip { border: 1px solid #4a4a3a; background: rgba(60,60,40,.25); padding: 12px 20px;
-    font-size: 14px; text-align: center; }
+  .format { padding: 90px 0; background: var(--green); }
+  .format h2::after { display: none; }
+  .chips { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 44px auto 56px; max-width: 640px; }
+  .chip { background: rgba(70,70,50,.32); border: 1px solid #555139; padding: 12px 24px; text-align: center; font-size: 16px; }
+  .chips .chip:nth-child(odd) { align-self: stretch; }
 
-  /* Community */
-  .dash { list-style: none; padding: 0; margin: 16px 0 0; color: var(--muted); font-size: 14px; }
-  .dash li { padding: 6px 0 6px 22px; position: relative; }
-  .dash li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
-  .ranks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .ranks span { border: 1px solid var(--accent); color: var(--accent); padding: 4px 14px; font-size: 13px; }
+  /* Братство */
+  .brotherhood { background: var(--bg-2); }
+  .brotherhood .card { background: #121212; }
+  .brotherhood .card h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 400; }
+  .dash { list-style: none; padding: 0; margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+  .dash li { padding: 7px 0 7px 36px; position: relative; }
+  .dash li::before { content: "—"; position: absolute; left: 0; color: var(--text); }
+  .ranks { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
+  .ranks span { border: 1px solid var(--gold); color: var(--gold); padding: 6px 16px; font-size: 14px; background: rgba(196,164,112,.06); }
 
-  /* Concierge */
-  .quotes { display: grid; gap: 12px; margin-top: 32px; }
-  @media (min-width: 720px) { .quotes { grid-template-columns: repeat(2, 1fr); } }
-  .quotes div { padding: 20px; border: 1px solid var(--card-border); color: var(--muted);
-    font-size: 14px; text-align: center; }
-  .big { font-size: 22px; margin-top: 32px; text-align: center; }
+  /* Консьерж */
+  .concierge { background: var(--black); }
+  .concierge h3 { font-family: var(--head); font-size: clamp(22px, 3vw, 30px); margin-top: 40px; }
+  .concierge .txt { font-size: 18px; max-width: 680px; }
+  .quotes { display: grid; gap: 52px; margin: 72px auto; max-width: 820px; text-align: center; font-size: 15px; }
+  @media (min-width: 760px) { .quotes { grid-template-columns: repeat(2, 1fr); } }
+  .big { font-size: 20px; }
 
-  blockquote { margin: 0 auto; max-width: 720px; padding: 40px 32px; border: 1px solid var(--accent);
-    font-size: 20px; position: relative; background: var(--card); }
-  blockquote::before { content: "\201C"; position: absolute; top: -8px; left: 16px;
-    font-size: 72px; color: var(--accent); line-height: 1; }
-  blockquote cite { display: block; margin-top: 24px; font-style: normal; color: var(--muted);
-    font-size: 15px; text-align: center; }
+  /* Цитата */
+  .quote-sec { background: var(--bg-0); }
+  blockquote { margin: 0 auto; max-width: 720px; padding: 64px 44px 44px; border: 1px solid var(--gold-dim);
+    font-size: clamp(18px, 2.4vw, 22px); line-height: 1.75; position: relative;
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(assets/wood.jpg) center / cover; }
+  blockquote::before, blockquote::after { position: absolute; font-family: Georgia, serif; font-size: 80px;
+    line-height: 1; color: #a8875a; content: "\201D"; }
+  blockquote::before { top: 12px; left: 22px; }
+  blockquote::after { bottom: 34px; right: 24px; }
+  blockquote cite { display: block; margin-top: 32px; font-style: normal; text-align: center; font-size: 17px; }
 
-  /* Steps */
-  .num { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 16px;
-    border: 1px solid var(--accent); color: var(--accent);
-    display: flex; align-items: center; justify-content: center; }
-  .warn { margin: 32px auto 0; max-width: 560px; padding: 18px 22px; border: 1px dashed var(--accent); }
+  /* Шаги */
+  .join { background: var(--bg-2); }
+  .join .card { background: #121212; text-align: center; padding: 44px 28px; }
+  .num { width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 24px; background: #000;
+    color: var(--gold); font-family: var(--head); font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  .warn { margin: 48px auto 0; max-width: 620px; padding: 22px 26px; border: 1px dashed var(--gold-dim); font-size: 18px; text-align: left; }
 
   /* FAQ */
-  details { border-bottom: 1px solid var(--card-border); padding: 20px 0; }
-  summary { cursor: pointer; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::after { content: "+"; color: var(--accent); }
+  .faq-sec { background: var(--bg-0); }
+  .faq { max-width: 760px; margin: 48px auto 0; display: grid; gap: 22px; }
+  details { background: #121212; border: 1px solid var(--line); padding: 30px 26px; }
+  summary { cursor: pointer; font-family: var(--head); font-size: 20px; list-style: none;
+    display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); }
   details[open] summary::after { content: "−"; }
-  details p { color: var(--muted); margin: 12px 0 0; }
-  .faq { max-width: 760px; margin: 48px auto 0; }
+  details p { color: var(--muted); margin: 18px 0 0; padding-top: 18px; border-top: 1px solid #3a3a36; }
 
-  /* Form */
-  form { max-width: 520px; margin: 48px auto 0; display: grid; gap: 14px; }
-  input, select, textarea {
-    width: 100%; padding: 14px 16px; background: var(--card); color: var(--text);
-    border: 1px solid var(--card-border); border-radius: var(--radius); font: inherit;
-  }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-  form .btn { justify-self: center; margin-top: 8px; }
-  .ok { text-align: center; color: var(--accent); display: none; }
+  /* Форма */
+  .apply { background: var(--bg-2); }
+  form { max-width: 520px; margin: 48px auto 0; display: grid; gap: 16px; }
+  input, textarea { width: 100%; padding: 15px 18px; background: #0f0f0f; color: var(--text);
+    border: 1px solid var(--line); font: inherit; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  form .plate { justify-self: center; border: 0; background-color: transparent; padding: 0; cursor: pointer; margin-top: 12px; }
+  .ok { text-align: center; color: var(--gold); display: none; }
 
-  footer { padding: 40px 0; border-top: 1px solid var(--card-border); color: var(--muted);
-    font-size: 13px; text-align: center; }
+  footer { padding: 36px 0; background: var(--black); color: var(--muted); font-size: 13px; text-align: center; }
+  footer img { height: 56px; display: block; margin: 0 auto 14px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">СКИТ</a>
+    <a class="logo" href="#top"><img src="assets/logo.png" alt="Скит" width="48" height="50"></a>
+    <a class="logo-text" href="#top">СКИТ</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav>
       <a href="#why">Почему Скит</a>
       <a href="#program">Мастермайнд</a>
@@ -186,11 +214,11 @@
   <div class="wrap">
     <h1>Закрытое братство мужчин</h1>
     <p>Никаких «клубов миллионеров» и светской болтовни. Только тишина, опора и те, на кого можно опереться.</p>
-    <a class="btn" href="#apply">Стать своим</a>
+    <a class="plate p-join" href="#apply">Стать своим</a>
   </div>
 </section>
 
-<section class="alt who">
+<section class="who">
   <div class="wrap">
     <h2>Скит — для тех, кто…</h2>
     <div class="grid g3">
@@ -199,16 +227,16 @@
       <div class="card">Готов передавать опыт, но не видит достойных «младших»</div>
       <div class="card">Ценит приватность выше публичности</div>
       <div class="card">Устал от роли «сильного» и хочет быть собой</div>
-      <div class="card portrait"><p>Мужчина 27–45 лет. Предприниматель, топ-менеджер, владелец бизнеса, фрилансер. Прошёл внутреннюю перезагрузку или готов к ней. Ищет новые возможности и новые горизонты.</p></div>
+      <div class="card portrait">Мужчина 27–45 лет. Предприниматель, топ-менеджер, владелец бизнеса, фрилансер. Прошёл внутреннюю перезагрузку или готов к ней. Ищет новые возможности и новые горизонты.</div>
     </div>
   </div>
 </section>
 
-<section id="why" class="values">
+<section id="why" class="values squares">
   <div class="wrap">
     <h2>Почему Скит?</h2>
-    <p class="lead">В древности скитами называли уединённые жилища отшельников. Место, куда уходили, чтобы обрести себя. Там не было суеты. Только тишина, братство и внутренняя работа.<br><br>Мы просто вернули это слово мужчинам.</p>
-    <div class="grid g5">
+    <p class="why-text">В древности скитами называли уединённые жилища отшельников. Место, куда уходили, чтобы обрести себя. Там не было суеты. Только тишина, братство и внутренняя работа.<strong>Мы просто вернули это слово мужчинам.</strong></p>
+    <div class="grid">
       <div class="card"><h3>Тишина</h3><p>способ слышать себя</p></div>
       <div class="card"><h3>Братство</h3><p>опора, а не конкуренция</p></div>
       <div class="card"><h3>Подлинность</h3><p>никаких ролей, только суть</p></div>
@@ -218,18 +246,18 @@
   </div>
 </section>
 
-<section id="program" class="alt">
+<section id="program" class="program">
   <div class="wrap">
-    <h2>Вход только через огонь</h2>
-    <p class="lead">6 недель, после которых ты перестанешь искать опору вовне.</p>
-    <div class="intro" style="margin: 40px auto 0;">
+    <div class="intro">
+    <h2 class="left">Вход только через огонь</h2>
+    <p class="lead left">6 недель, после которых ты перестанешь искать опору вовне.</p>
       <p>Скит открыт не для всех. Чтобы попасть в братство, нужно доказать себе, что ты готов. Входной билет — прохождение закрытого 6-недельного мастермайнда. Это онлайн-спринт, где мы снимаем шелуху и возвращаем мужчине стержень.</p>
       <p>Никакой воды. Только практика.</p>
     </div>
 
     <div class="part">
       <h3>Часть 1. Очищение</h3>
-      <p class="meta">Недели 1–3 · Убрать лишнее, чтобы услышать себя.</p>
+      <p class="meta">Недели 1–3</p><p class="meta">Убрать лишнее, чтобы услышать себя.</p>
       <div class="grid g3">
         <div class="card week"><h4>Неделя 1. Осознание</h4><ul>
           <li>Уберёшь информационный шум, дофаминовую иглу, алкоголь и пустые траты времени</li>
@@ -251,7 +279,7 @@
 
     <div class="part">
       <h3>Часть 2. Наполнение</h3>
-      <p class="meta">Недели 4–6 · Направить силу в русло.</p>
+      <p class="meta">Недели 4–6</p><p class="meta">Направить силу в русло.</p>
       <div class="grid g3">
         <div class="card week"><h4>Неделя 4. Восстановление</h4><ul>
           <li>Поймёшь физиологию сна: как спать меньше, но высыпаться лучше</li>
@@ -271,31 +299,29 @@
       </div>
     </div>
 
-    <div class="card price">
-      <p style="color:var(--text);margin:0 0 16px">Инициация — это путь. Не быстрый курс, не поток мотивации. Два модуля, каждый по 3 недели.</p>
-      <div class="row"><span>1-й модуль</span><b>33 000 ₽</b></div>
-      <div class="row"><span>2-й модуль (если без перерыва)</span><b>19 900 ₽</b></div>
-      <div class="row"><span>При перерыве</span><b>33 000 ₽ + 33 000 ₽</b></div>
-      <p class="note"><b style="color:var(--accent);font-weight:500">Важно:</b> доступ в сообщество только после прохождения двух модулей. Один модуль не даёт права на вступление в клуб.</p>
+    <div class="price">
+      <p>Инициация — это путь. Не быстрый курс, не поток мотивации. Два модуля, каждый по 3 недели.</p>
+      <p>Формат:<br>1-й модуль — 33 000 ₽<br>2-й модуль — 19 900 ₽ (если без перерыва)<br>При перерыве — 33 000 ₽ + 33 000 ₽</p>
+      <p class="imp">Важно:<br>Доступ в сообщество только после прохождения двух модулей.<br>Один модуль не даёт права на вступление в клуб.</p>
     </div>
   </div>
 </section>
 
-<section class="green">
+<section class="format">
   <div class="wrap center">
     <h2>Формат мастермайнда</h2>
-    <div class="format">
+    <div class="chips">
       <div class="chip">Два живых вебинара в неделю (Вт/Сб, 19:00 мск)</div>
       <div class="chip">Закрытый чат с кураторами</div>
       <div class="chip">Распределение по малым группам (5–8 человек)</div>
       <div class="chip">Личный куратор — выпускник прошлых потоков</div>
       <div class="chip">Ежедневные отчёты в Telegram-боте</div>
     </div>
-    <p style="margin-top:48px"><a class="btn" href="#apply">Хочу испытание</a></p>
+    <a class="plate p-trial" href="#apply">Хочу испытание</a>
   </div>
 </section>
 
-<section id="brotherhood">
+<section id="brotherhood" class="brotherhood">
   <div class="wrap">
     <h2>Братство не заканчивается после тренинга</h2>
     <p class="lead">Мастермайнд — это только экзамен. Дальше начинается настоящая жизнь. Скит — это не чат в Telegram, где все молчат. Это работающая система.</p>
@@ -323,28 +349,29 @@
   </div>
 </section>
 
-<section id="concierge" class="alt">
+<section id="concierge" class="concierge">
   <div class="wrap">
     <h2>Твои проблемы — наши проблемы</h2>
-    <p class="lead"><b style="color:var(--text);font-weight:400">Что такое консьерж-сервис «Скит».</b> Это команда, которая решает твои вопросы. Практически любые. В любое время. Просто пишешь в канал #консьерж. Мы решаем.</p>
+    <h3>Что такое консьерж-сервис «Скит»</h3>
+    <p class="txt">Это команда, которая решает твои вопросы. Практически любые. В любое время. Просто пишешь в канал #консьерж. Мы решаем.</p>
     <div class="quotes">
       <div>«Найти кардиохирурга для операции через 2 дня»</div>
       <div>«Организовать закрытый ужин на 10 человек в Париже»</div>
       <div>«Выкупить последний билет на рейс Москва — Владивосток»</div>
       <div>«Нужен адвокат в Краснодаре срочно»</div>
     </div>
-    <p class="big">Безлимит. Круглосуточно. Без вопросов.</p>
+    <p class="big">Безлимит. Круглосуточно.<br>Без вопросов.</p>
   </div>
 </section>
 
-<section>
+<section class="quote-sec">
   <div class="wrap">
     <blockquote>Мы создали Скит, потому что нам самим не хватало такого места, где можно быть собой, не играя роль «успешного». Где старший скажет правду, а младший услышит. Если ты чувствуешь то же — мы ждём.
       <cite>Основатели</cite></blockquote>
   </div>
 </section>
 
-<section id="join" class="alt">
+<section id="join" class="join">
   <div class="wrap center">
     <h2>Вход только по приглашению</h2>
     <p class="lead">Скит — закрытое сообщество. Попасть с улицы нельзя. Можно только пройти путь.</p>
@@ -357,7 +384,7 @@
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="faq-sec">
   <div class="wrap">
     <h2>Ответы на вопросы</h2>
     <div class="faq">
@@ -370,7 +397,7 @@
   </div>
 </section>
 
-<section id="apply" class="alt">
+<section id="apply" class="apply">
   <div class="wrap">
     <h2>Оставить заявку</h2>
     <p class="lead">Никаких длинных анкет, только факты.</p>
@@ -381,7 +408,7 @@
       <input name="occupation" placeholder="Чем занимаешься" required>
       <input name="contact" placeholder="Telegram или телефон" required>
       <textarea name="why" rows="3" placeholder="Почему тебе нужен Скит?"></textarea>
-      <button class="btn" type="submit">Отправить</button>
+      <button class="plate p-join" type="submit" style="width:100%">Отправить заявку</button>
       <p class="ok" id="ok">Заявка принята. Мы свяжемся с тобой.</p>
     </form>
   </div>
@@ -389,9 +416,14 @@
 
 </main>
 
-<footer>© Скит. Закрытое мужское братство.</footer>
+<footer><img src="assets/logo.png" alt="" width="54" height="56">© Скит. Закрытое мужское братство.</footer>
 
 <script>
+  var burger = document.querySelector('.burger'), nav = document.querySelector('nav');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
     this.querySelectorAll('input,textarea,button').forEach(function (el) { el.disabled = true; });
